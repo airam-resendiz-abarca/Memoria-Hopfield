@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MemoriaHopfield.MainPage">
+
+    <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,*">
+        <!--#region Entrada datos-->
+            <Grid RowDefinitions="*,*,*,*,*" Grid.Row="0" Grid.Column="0">
+                <Label Text="Numero de Patrones" Grid.Row="0" 
+                       VerticalOptions="End"/>
+                <Entry Grid.Row="1" x:Name="NoPatron"/>
+                <Label Text="Tamaño del Patron" Grid.Row="2" 
+                       VerticalOptions="End"/>
+                <Entry Grid.Row="3" x:Name="TamPatron"/>
+                <Button Text="Generar interfaz" Grid.Row="4" Clicked="onGenUI"/>
+            </Grid>
+
+            <ScrollView Orientation="Both" Grid.Row="0" Grid.Column="1" VerticalScrollBarVisibility="Always">
+                <HorizontalStackLayout x:Name="inputMemoria" Spacing="2" HorizontalOptions="Center"/>
+            </ScrollView>
+
+            <Button Text="Generar matrices" Grid.Row="0" Grid.Column="2" Clicked="onGenMatrices"/>
+        <!--#endregion-->
+        
+        <!--#region Salida de datos-->
+        <ScrollView Grid.Row="1" Grid.Column="0" Orientation="Both">
+            <Label Text="" x:Name="individuales"/>
+        </ScrollView>
+        <ScrollView Grid.Row="1" Grid.Column="1" Orientation="Both">
+            <Label Text="" x:Name="general"/>
+        </ScrollView>
+        <ScrollView Grid.Row="1" Grid.Column="2" Orientation="Both">
+            <Label Text="" x:Name="recuperados"/>
+        </ScrollView>
+        <!--#endregion-->
+
+    </Grid>
+
+</ContentPage>
